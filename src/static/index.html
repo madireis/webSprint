@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint Automator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">⚡</span>
+                <h1>Sprint</h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-target="monitor">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                    Monitor
+                </button>
+                <button class="nav-btn" data-target="profiles">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    Profiles
+                </button>
+                <button class="nav-btn" data-target="proxies-view">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                    Proxies
+                </button>
+                <button class="nav-btn" data-target="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Settings
+                </button>
+            </nav>
+            
+            <div class="system-status">
+                <div class="status-indicator"></div>
+                <span id="status-text">Idle</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <!-- Monitor View -->
+            <section id="monitor" class="view active">
+                <header>
+                    <h2>Dashboard</h2>
+                    <div class="engine-controls">
+                        <label class="toggle">
+                            <input type="checkbox" id="mock-toggle">
+                            <span class="slider"></span>
+                            <span class="label">Mock Mode</span>
+                        </label>
+                        <button id="btn-launch" class="btn primary">Launch Engine</button>
+                        <button id="btn-shutdown" class="btn danger" disabled>Shutdown</button>
+                    </div>
+                </header>
+
+                <div class="sprint-bar">
+                    <input type="text" id="sprint-url" placeholder="https://example.com/target" autocomplete="off">
+                    <button id="btn-sprint" class="btn accent" disabled>SPRINT</button>
+                </div>
+
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="dots"><span></span><span></span><span></span></div>
+                        <span class="title">Engine Logs</span>
+                        <button id="btn-clear-logs" class="btn-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </button>
+                    </div>
+                    <pre id="log-output"></pre>
+                </div>
+            </section>
+
+            <!-- Profiles View -->
+            <section id="profiles" class="view">
+                <header>
+                    <h2>Profiles</h2>
+                    <button id="btn-add-profile" class="btn primary">+ Add Profile</button>
+                </header>
+                <div class="profiles-grid" id="profiles-list">
+                    <!-- Cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Proxies View -->
+            <section id="proxies-view" class="view">
+                <header>
+                    <h2>Proxy Manager</h2>
+                    <div class="engine-controls">
+                        <button id="btn-check-proxies" class="btn secondary">Check All</button>
+                        <button id="btn-add-proxy" class="btn primary">+ Add Proxy</button>
+                    </div>
+                </header>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Proxy Address</th>
+                                <th>Username</th>
+                                <th>Password</th>
+                                <th>Last Checked</th>
+                                <th>Status</th>
+                                <th>Location</th>
+                                <th>Latency</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="proxies-list">
+                            <!-- Rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings" class="view">
+                <header>
+                    <h2>Settings</h2>
+                    <button id="btn-save-settings" class="btn primary">Save Changes</button>
+                </header>
+                <div class="settings-form card">
+                    <div class="form-group">
+                        <label>Login URL</label>
+                        <input type="text" id="setting-login-url">
+                    </div>
+                    <div class="form-group">
+                        <label>Target URL (Auto Sprint)</label>
+                        <input type="text" id="setting-target-url" placeholder="Optional: https://example.com/target">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stagger Delay (s)</label>
+                            <input type="number" id="setting-stagger" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Concurrency Limit</label>
+                            <input type="number" id="setting-concurrency">
+                        </div>
+                        <div class="form-group">
+                            <label>Default Timeout (ms)</label>
+                            <input type="number" id="setting-timeout">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="toggle">
+                                <input type="checkbox" id="setting-headless">
+                                <span class="slider"></span>
+                                <span class="label">Headless Mode</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Slow Mo (ms)</label>
+                            <input type="number" id="setting-slowmo">
+                        </div>
+                    </div>
+
+                    <h3>Login Selectors</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Username Field</label>
+                            <input type="text" id="setting-sel-user">
+                        </div>
+                        <div class="form-group">
+                            <label>Password Field</label>
+                            <input type="text" id="setting-sel-pass">
+                        </div>
+                        <div class="form-group">
+                            <label>Submit Button</label>
+                            <input type="text" id="setting-sel-btn">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Add Profile Modal -->
+    <div class="modal-overlay" id="modal-add-profile">
+        <div class="modal card">
+            <h3 id="modal-title">Add New Profile</h3>
+            <div class="form-group">
+                <label>Profile ID</label>
+                <input type="text" id="new-prof-id" placeholder="Profile_0X">
+            </div>
+            <div class="form-group">
+                <label>Username / Student No</label>
+                <input type="text" id="new-prof-user" placeholder="e.g. 250408926">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="new-prof-pass" placeholder="Secret">
+            </div>
+            <div class="form-group">
+                <label>Proxy Server</label>
+                <select id="new-prof-proxy-id">
+                    <option value="">-- No Proxy (Direct) --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>User Agent</label>
+                <select id="new-prof-ua-mode" style="margin-bottom: 8px;">
+                    <option value="random">Random (New)</option>
+                    <option value="custom">Custom Build (Buffet)</option>
+                    <option value="manual">Manual Input</option>
+                </select>
+                
+                <div id="ua-custom-builder" style="display: none; background: rgba(0,0,0,0.2); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                    <div class="form-row" style="margin-bottom: 0;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 11px;">Operating System</label>
+                            <select id="ua-build-os" style="padding: 6px 10px; font-size: 13px;">
+                                <optgroup label="Windows">
+                                    <option value="win11">Windows 11</option>
+                                    <option value="win10">Windows 10</option>
+                                    <option value="win8">Windows 8.1</option>
+                                    <option value="win7">Windows 7</option>
+                                </optgroup>
+                                <optgroup label="Apple">
+                                    <option value="mac-silicon">macOS (Apple Silicon)</option>
+                                    <option value="mac-intel">macOS (Intel)</option>
+                                    <option value="iphone">iPhone (iOS)</option>
+                                    <option value="ipad">iPad (iPadOS)</option>
+                                </optgroup>
+                                <optgroup label="Linux & Other">
+                                    <option value="linux-ubuntu">Linux (Ubuntu)</option>
+                                    <option value="linux-fedora">Linux (Fedora)</option>
+                                    <option value="cros">Chrome OS</option>
+                                </optgroup>
+                                <optgroup label="Android">
+                                    <option value="android-samsung">Android (Samsung Galaxy)</option>
+                                    <option value="android-pixel">Android (Google Pixel)</option>
+                                    <option value="android-oneplus">Android (OnePlus)</option>
+                                    <option value="android-xiaomi">Android (Xiaomi)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 11px;">Browser</label>
+                            <select id="ua-build-browser" style="padding: 6px 10px; font-size: 13px;">
+                                <option value="chrome">Google Chrome</option>
+                                <option value="firefox">Mozilla Firefox</option>
+                                <option value="safari">Apple Safari</option>
+                                <option value="edge">Microsoft Edge</option>
+                                <option value="opera">Opera</option>
+                                <option value="brave">Brave</option>
+                                <option value="vivaldi">Vivaldi</option>
+                                <option value="yandex">Yandex Browser</option>
+                                <option value="uc">UC Browser</option>
+                                <option value="samsung">Samsung Internet (Android)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="text" id="new-prof-ua" placeholder="e.g. Mozilla/5.0..." style="display: none; margin-top: 8px;">
+                <div id="new-prof-ua-help" style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">A unique User Agent will be generated automatically.</div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn" id="btn-cancel-profile">Cancel</button>
+                <button class="btn primary" id="btn-save-profile">Save Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Proxy Modal -->
+    <div class="modal-overlay" id="modal-add-proxy">
+        <div class="modal card">
+            <h3 id="proxy-modal-title">Add New Proxy</h3>
+            <div class="form-group">
+                <label>Proxy URL (e.g. http://ip:port)</label>
+                <input type="text" id="new-proxy-url" placeholder="http://ip:port">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Proxy User</label>
+                    <input type="text" id="new-proxy-user" placeholder="Optional">
+                </div>
+                <div class="form-group">
+                    <label>Proxy Pass</label>
+                    <input type="password" id="new-proxy-pass" placeholder="Optional">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn" id="btn-cancel-proxy">Cancel</button>
+                <button class="btn primary" id="btn-save-proxy">Save Proxy</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
